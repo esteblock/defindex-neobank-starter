@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+/*
+ * Colour tokens arrive as CSS variables set on <html> by src/app/layout.tsx. Only the
+ * accent is configurable (NEXT_PUBLIC_ACCENT_COLOR); the rest is a quiet neutral set.
+ * Components use the Tailwind names below: bg-surface, text-ink, text-muted, border-line,
+ * bg-primary, text-positive...
+ */
+@theme inline {
+  --color-background: var(--brand-background);
+  --color-surface: var(--brand-surface);
+  --color-sunken: var(--brand-sunken);
+  --color-ink: var(--brand-ink);
+  --color-muted: var(--brand-muted);
+  --color-line: var(--brand-line);
+  --color-primary: var(--brand-primary);
+  --color-primary-ink: var(--brand-primary-ink);
+  --color-primary-soft: color-mix(in srgb, var(--brand-primary) 14%, var(--brand-surface));
+  --color-positive: var(--brand-positive);
+  --color-danger: var(--brand-danger);
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-heading), var(--font-body), system-ui, sans-serif;
+  --font-mono: var(--font-code), ui-monospace, monospace;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--brand-background);
+  color: var(--brand-ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-display {
+  letter-spacing: -0.02em;
+}
+
+/* Recharts focus outline on click is noise; keyboard focus stays visible on controls. */
+.recharts-wrapper svg:focus,
+.recharts-surface:focus {
+  outline: none;
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.skeleton {
+  background: var(--brand-line);
+  border-radius: 8px;
+  animation: pulse-soft 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+}
